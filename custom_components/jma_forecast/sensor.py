@@ -72,7 +72,7 @@ class _Base(CoordinatorEntity, SensorEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name="JMA 予報" if is_ja(coord.hass) else "JMA Forecast",
-            manufacturer="気象庁",
+            manufacturer="気象庁" if is_ja(coord.hass) else "Japan Meteorological Agency",
             entry_type=DeviceEntryType.SERVICE,
         )
 

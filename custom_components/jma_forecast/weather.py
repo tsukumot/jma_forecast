@@ -75,7 +75,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 class JmaWeatherEntity(CoordinatorEntity, WeatherEntity):
     _attr_has_entity_name = True
     _attr_translation_key = "forecast"
-    _attr_attribution = "出典: 気象庁"
+    _attr_attribution = "出典: 気象庁" if is_ja(coord.hass) else "Data source: Japan Meteorological Agency",
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_native_wind_speed_unit = UnitOfSpeed.METERS_PER_SECOND
     _attr_supported_features = (WeatherEntityFeature.FORECAST_HOURLY
@@ -88,7 +88,7 @@ class JmaWeatherEntity(CoordinatorEntity, WeatherEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=entry.title,
-            manufacturer="気象庁",
+            manufacturer="気象庁" if is_ja(coord.hass) else "Japan Meteorological Agency",
             entry_type=DeviceEntryType.SERVICE,
         )
 
