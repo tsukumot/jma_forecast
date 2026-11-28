@@ -10,7 +10,7 @@ from .const import (
     CONF_AMEDAS_MODE, CONF_AMEDAS_ID,
     AMEDAS_HOME, AMEDAS_STATION, AMEDAS_NONE,
 )
-from .jma import fetch_offices, list_choices, local_name
+from .jma import fetch_offices, list_choices, local_name, is_ja
 from .amedas import get_table
 
 def _select(options, translation_key=None):
@@ -129,11 +129,10 @@ class JmaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=errors)
 
     def _create(self):
-        title = local_name(self.hass, self._offices[self._office])
-        if title in {e.title for e in self._async_current_entries()}:
-            title = f"{title} {self._stations[self._point[CONF_STATION]]}"
+        office = local_name(self.hass, self._offices[self._office])
+        station = self._stations[self._point[CONF_STATION]]
         return self.async_create_entry(
-            title=title,
+            title=f"{office} {station}",
             data={CONF_CENTER: self._center, CONF_OFFICE: self._office,
                   **self._point,
                   CONF_AMEDAS_MODE: self._mode,

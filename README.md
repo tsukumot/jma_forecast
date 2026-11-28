@@ -10,9 +10,9 @@ For 3-hourly forecasts, this integration uses the JMA *Prefectural Weather Forec
 - Retrieves daily forecasts: weather conditions, minimum and maximum temperatures, and probability of precipitation.
 - Creates two history sensors (forecast temperature and forecast weather) and a weather entity (`weather`).
 - Creates a sensor for the weather synopsis (Prefectural Weather Overview).
-- - *Note:* The weather synopsis is provided in Japanese only. It is not translated into English.
+  - *Note:* The weather synopsis is provided in Japanese only. It is not translated into English.
 - Optionally creates sensors for real-time AMeDAS observations published by JMA.
-- All entities for a location are grouped under a single device named "JMA Forecast".
+- All entities for a location are grouped under a single device named after the forecast area and location.
 - Supports registering multiple forecast locations.
 - No YAML configuration is required.
 - Uses cached data instead of re-parsing bulletins when an updated bulletin contains no changes.
@@ -42,9 +42,9 @@ Data source: [![JMA](banner_jma.gif)](https://www.jma.go.jp)
    - **Specify station ID:** Enter an observation station ID (e.g. `44132` = Tokyo).
    - **Disabled:** No AMeDAS sensors will be created.
 
-Multiple forecast locations can be registered.
+Multiple forecast locations can be registered. Each one is added as a separate entry.
 
-If the same Prefectural Forecast Area is registered more than once, the location name is appended to the titles of the second and subsequent entries.
+The entry and device are named `<Prefectural Forecast Area> <Location>` (e.g. `Tokyo 東京`). Location names are shown in Japanese.
 
 > Adding `platform: jma_forecast` to `configuration.yaml` is not required.
 
