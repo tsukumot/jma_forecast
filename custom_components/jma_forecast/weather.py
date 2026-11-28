@@ -80,6 +80,7 @@ class JmaWeatherEntity(CoordinatorEntity, WeatherEntity):
     _attr_native_wind_speed_unit = UnitOfSpeed.METERS_PER_SECOND
     _attr_supported_features = (WeatherEntityFeature.FORECAST_HOURLY
                                 | WeatherEntityFeature.FORECAST_DAILY)
+    _unrecorded_attributes = frozenset({"forecast_3h"})
 
     def __init__(self, coord, area, entry):
         super().__init__(coord)
