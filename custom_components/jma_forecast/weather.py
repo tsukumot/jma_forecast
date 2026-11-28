@@ -89,7 +89,7 @@ class JmaWeatherEntity(CoordinatorEntity, WeatherEntity):
             "出典: 気象庁" if ja else "Source: Japan Meteorological Agency")
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
-            name=entry.title,
+            name="JMA Forecast",
             manufacturer="気象庁" if ja else "Japan Meteorological Agency",
             entry_type=DeviceEntryType.SERVICE,
         )
