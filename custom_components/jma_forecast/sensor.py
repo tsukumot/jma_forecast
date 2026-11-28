@@ -69,10 +69,13 @@ class _Base(CoordinatorEntity, SensorEntity):
 
     def __init__(self, coord, entry):
         super().__init__(coord)
+        ja = is_ja(coord.hass)
+        self._attr_attribution = (
+            "出典: 気象庁" if ja else "Source: Japan Meteorological Agency")
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
-            name="JMA 予報" if is_ja(coord.hass) else "JMA Forecast",
-            manufacturer="気象庁" if is_ja(coord.hass) else "Japan Meteorological Agency",
+            name=entry.title ,
+            manufacturer="気象庁" if ja else "Japan Meteorological Agency",
             entry_type=DeviceEntryType.SERVICE,
         )
 

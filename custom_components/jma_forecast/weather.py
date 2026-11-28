@@ -7,7 +7,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
-from .jma import current_value
+from .jma import current_value, is_ja
 from .const import (
     DOMAIN,
     CONF_AREA,
@@ -75,7 +75,6 @@ async def async_setup_entry(hass, entry, async_add_entities):
 class JmaWeatherEntity(CoordinatorEntity, WeatherEntity):
     _attr_has_entity_name = True
     _attr_translation_key = "forecast"
-    _attr_attribution = "出典: 気象庁" if is_ja(coord.hass) else "Data source: Japan Meteorological Agency",
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_native_wind_speed_unit = UnitOfSpeed.METERS_PER_SECOND
     _attr_supported_features = (WeatherEntityFeature.FORECAST_HOURLY
@@ -84,11 +83,14 @@ class JmaWeatherEntity(CoordinatorEntity, WeatherEntity):
 
     def __init__(self, coord, area, entry):
         super().__init__(coord)
+        ja = is_ja(coord.hass)
         self._attr_unique_id = f"{entry.entry_id}_forecast"
+        self._attr_attribution = (
+            "出典: 気象庁" if ja else "Source: Japan Meteorological Agency")
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name=entry.title,
-            manufacturer="気象庁" if is_ja(coord.hass) else "Japan Meteorological Agency",
+            manufacturer="気象庁" if ja else "Japan Meteorological Agency",
             entry_type=DeviceEntryType.SERVICE,
         )
 
